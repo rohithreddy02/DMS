@@ -1,0 +1,240 @@
+<mvc:View
+    controllerName="com.danone.dms.controller.View1"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.uxap"
+    xmlns:m="sap.m"
+    xmlns:f="sap.f"
+    xmlns:l="sap.ui.layout"
+    xmlns:u="sap.ui.unified"
+    xmlns:core="sap.ui.core"
+>
+    <ObjectPageLayout
+        id="objectPageLayout"
+        showHeaderContent="true"
+        enableLazyLoading="true"
+        alwaysShowContentHeader="true"
+    >
+        <headerTitle>
+            <ObjectPageHeader
+                objectTitle="Docii CAP Edition"
+                objectSubtitle="Securely Upload, View, and Manage Your Files"
+                showTitleSelector="false"
+                showMarkers="false"
+            />
+        </headerTitle>
+
+        <headerContent>
+            <m:VBox>
+                <m:Text
+                    text="📄 Document Management Service (DMS) helps in managing files like PDF, DOCX, JPG , etc within SAP applications."
+                />
+                <m:Text
+                    text="🔐 Uploaded files are securely stored in the backend DMS repository, and you can access them anytime using the Object ID."
+                />
+                <m:Text
+                    text="🛠️ This UI allows file upload and viewing based on Object ID fetched from your document list."
+                />
+            </m:VBox>
+        </headerContent>
+
+        <sections>
+            <ObjectPageSection title="Upload Document">
+                <ObjectPageSubSection>
+                    <blocks>
+                        <m:Panel
+                            headerText="Select and Upload Document"
+                            expandable="false"
+                            class="sapUiSmallMarginBottom"
+                        >
+                            <m:VBox>
+                                <m:HBox
+                                    alignItems="Center"
+                                    class="sapUiSmallMarginBottom"
+                                >
+                                    <m:Text text="Choose a file to upload." />
+                                </m:HBox>
+
+                                <m:HBox alignItems="Center">
+                                    <u:FileUploader
+                                        id="fileUploader"
+                                        uploadUrl="/uploadFile"
+                                        name="file"
+                                        change="onFileChange"
+                                        sendXHR="true"
+                                        uploadComplete="onUploadComplete"
+                                        style="Emphasized"
+                                        buttonText="Choose File"
+                                    />
+                                    <m:Button
+                                        text="Upload"
+                                        press="onUploadPress"
+                                        type="Emphasized"
+                                        class="sapUiTinyMarginBegin"
+                                    />
+                                </m:HBox>
+                            </m:VBox>
+                        </m:Panel>
+                    </blocks>
+                </ObjectPageSubSection>
+            </ObjectPageSection>
+
+            <ObjectPageSection title="Download Uploaded Document">
+                <ObjectPageSubSection>
+                    <blocks>
+                        <m:Panel
+                            headerText="Load Document using Object ID"
+                            expandable="false"
+                        >
+                            <m:VBox>
+                                <m:HBox
+                                    alignItems="Center"
+                                    class="sapUiSmallMarginBottom"
+                                >
+                                    <m:Text
+                                        text="Provide the Object ID to retrieve your uploaded document."
+                                    />
+                                </m:HBox>
+                                <m:HBox alignItems="Center">
+                                    <m:Input
+                                        placeholder="Enter Document Object ID"
+                                        id="objectIdInput"
+                                        width="250px"
+                                        tooltip="Paste the ID of the document you want to view"
+                                    />
+                                    <m:Button
+                                        text="Download Document"
+                                        press="onLoadDocument"
+                                        class="sapUiTinyMarginBegin"
+                                        type="Emphasized"
+                                    />
+                                </m:HBox>
+                            </m:VBox>
+                        </m:Panel>
+                    </blocks>
+                </ObjectPageSubSection>
+            </ObjectPageSection>
+
+            <ObjectPageSection title="Docii CAP Edition Flow">
+                <ObjectPageSubSection>
+                    <blocks>
+                        <m:VBox>
+                            <m:HBox
+                                alignItems="Center"
+                                class="sapUiTinyMarginBottom"
+                            >
+                                <core:Icon
+                                    src="sap-icon://add-document"
+                                    size="1.5rem"
+                                    class="sapUiTinyMarginEnd"
+                                />
+                                <m:Text
+                                    text="Step 1: Upload your file using the FileUploader control."
+                                />
+                            </m:HBox>
+
+                            <m:HBox
+                                alignItems="Center"
+                                class="sapUiTinyMarginBottom"
+                            >
+                                <core:Icon
+                                    src="sap-icon://database"
+                                    size="1.5rem"
+                                    class="sapUiTinyMarginEnd"
+                                />
+                                <m:Text
+                                    text="Step 2: The file is securely stored in the backend DMS repository."
+                                />
+                            </m:HBox>
+
+                            <m:HBox
+                                alignItems="Center"
+                                class="sapUiTinyMarginBottom"
+                            >
+                                <core:Icon
+                                    src="sap-icon://key"
+                                    size="1.5rem"
+                                    class="sapUiTinyMarginEnd"
+                                />
+                                <m:Text
+                                    text="Step 3: Each file is assigned a unique Object ID for tracking and access."
+                                />
+                            </m:HBox>
+
+                            <m:HBox
+                                alignItems="Center"
+                                class="sapUiTinyMarginBottom"
+                            >
+                                <core:Icon
+                                    src="sap-icon://search"
+                                    size="1.5rem"
+                                    class="sapUiTinyMarginEnd"
+                                />
+                                <m:Text
+                                    text="Step 4: You can view documents by entering their Object ID in the viewer."
+                                />
+                            </m:HBox>
+                        </m:VBox>
+                    </blocks>
+                </ObjectPageSubSection>
+            </ObjectPageSection>
+
+            <ObjectPageSection title="Divide Two Numbers">
+                <ObjectPageSubSection>
+                    <blocks>
+                        <m:Panel
+                            headerText="Enter Numbers to Divide"
+                            expandable="false"
+                        >
+                            <m:VBox>
+                                <m:HBox
+                                    alignItems="Center"
+                                    class="sapUiSmallMarginBottom"
+                                >
+                                    <m:Text
+                                        text="Enter two numbers. The first will be divided by the second."
+                                    />
+                                </m:HBox>
+                                <m:HBox alignItems="Center">
+                                    <m:Input
+                                        placeholder="Enter Numerator"
+                                        id="inputNumerator"
+                                        width="150px"
+                                        type="Number"
+                                        tooltip="Enter the numerator"
+                                    />
+                                    <m:Input
+                                        placeholder="Enter Denominator"
+                                        id="inputDenominator"
+                                        width="150px"
+                                        type="Number"
+                                        tooltip="Enter the denominator"
+                                        class="sapUiTinyMarginBegin"
+                                    />
+                                    <m:Button
+                                        text="Divide"
+                                        press="onDivide"
+                                        class="sapUiTinyMarginBegin"
+                                        type="Emphasized"
+                                    />
+                                </m:HBox>
+                                <m:HBox
+                                    alignItems="Center"
+                                    class="sapUiSmallMarginTop"
+                                >
+                                    <m:Text
+                                        text="Result:"
+                                        class="sapUiTinyMarginEnd"
+                                    />
+                                    <m:Text
+                                        id="resultText"
+                                        text="-"
+                                    />
+                                </m:HBox>
+                            </m:VBox>
+                        </m:Panel>
+                    </blocks>
+                </ObjectPageSubSection>
+            </ObjectPageSection>
+        </sections>
+    </ObjectPageLayout>
+</mvc:View>

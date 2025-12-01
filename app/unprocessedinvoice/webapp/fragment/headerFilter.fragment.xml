@@ -1,0 +1,59 @@
+<core:FragmentDefinition
+  xmlns="sap.m"
+  xmlns:core="sap.ui.core"
+  xmlns:l="sap.ui.layout">
+
+  <!-- Toolbar with Launch & Reset buttons -->
+  <Toolbar design="Transparent" class="sapUiTinyMarginBottom">
+    <ToolbarSpacer />
+    <Button text="Reset" press="onReset" />
+    <Button text="Launch" type="Emphasized" press="onLaunch" />
+  </Toolbar>
+
+  <!-- 4 columns in each row -->
+  <l:Grid
+    defaultSpan="L3 M6 S12" 
+    hSpacing="1"
+    vSpacing="1">
+
+    <!-- City -->
+    <l:content>
+      <Input
+        id="cityInput"
+        placeholder="City"
+        valueHelpRequest="onCityValueHelp"
+        showValueHelp="true"
+        width="100%" />
+    </l:content>
+
+    <!-- Region -->
+    <l:content>
+      <Input
+        id="regionInput"
+        placeholder="Region"
+        valueHelpRequest="onRegionValueHelp"
+        showValueHelp="true"
+        width="100%" />
+    </l:content>
+
+    <!-- Country -->
+    <l:content>
+      <Input
+        id="countryInput"
+        placeholder="Country"
+        valueHelpRequest="onCountryValueHelp"
+        showValueHelp="true"
+        width="100%" />
+    </l:content>
+
+    <!-- Example: Date -->
+    <l:content>
+      <DatePicker
+        id="dateInput"
+        placeholder="Select Date"
+        width="100%" />
+    </l:content>
+
+    <!-- If you have more filters, they will automatically flow to the next row -->
+  </l:Grid>
+</core:FragmentDefinition>

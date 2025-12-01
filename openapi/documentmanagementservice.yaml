@@ -1,0 +1,287 @@
+openapi: 3.0.1
+info:
+  title: Document Management Service API
+  version: 1.0.0
+tags:
+  - name: File
+    description: API's to Upload, get and delete the files
+  - name: Repository
+    description: Repository information
+  - name: Documents Entity Deatils
+    description: getting deatils from Hana Database
+
+
+paths:
+  /documentmanagementservice/uploadDocumentToRepository:
+    post:
+      tags:
+        - File
+      summary: Upload a document (Base64) to the repository via query parameters
+      parameters:
+        - name: filename
+          in: query
+          required: true
+          schema:
+            type: string
+        - name: mediaType
+          in: query
+          required: true
+          schema:
+            type: string
+        - name: content
+          in: query
+          required: true
+          schema:
+            type: string
+          description: Base64 encoded file content
+      responses:
+        '200':
+          description: Document uploaded successfully
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+                    example: Document uploaded successfully
+        '400':
+          description: Bad request
+        '500':
+          description: Internal server error
+
+  /documentmanagementservice/createFolder:
+    post:
+      tags:
+        - File
+      summary: Create a folder in the root folder using query parameters
+      parameters:
+        - name: folderName
+          in: query
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Folder created successfully
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+                    example: Folder created successfully
+        '400':
+          description: Bad request
+        '500':
+          description: Internal server error
+
+  
+  /documentmanagementservice/uploadDocumentToFolder:
+    post:
+      tags:
+       - File
+      summary: Upload document to the Folder
+      parameters:
+        - name: appName
+          in: query
+          required: true
+          schema:
+            type: string
+          description: Application identifier
+        - name: fileBase64
+          in: query
+          required: true
+          schema:
+            type: string
+          description: Base64-encoded file content
+        - name: filename
+          in: query
+          required: true
+          schema:
+            type: string
+          description: Name of the file
+        - name: mediaType
+          in: query
+          required: true
+          schema:
+            type: string
+          description: type of document 
+        
+      responses:
+        '200':
+          description: Base64 response
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  base64:
+                    type: string
+                    description: The base64 string of the uploaded image
+  
+  /documentmanagementservice/uploadImage:
+    post:
+      summary: Upload an image and get its Base64
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              properties:
+                image:
+                  type: string
+                  format: binary
+      responses:
+        '200':
+          description: Base64 response
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  base64:
+                    type: string
+                    description: The base64 string of the uploaded image
+  /documentmanagementservice/getDocumentById:
+    get:
+      tags:
+       - File
+      summary: Get document by ID
+      parameters:
+        - name: objectId
+          in: query
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Document details
+  /documentmanagementservice/deleteDocumentById:
+    post:
+      tags:
+      - File
+      summary: Delete Document by ID
+      parameters:
+        - name: objectId
+          in: query
+          required: true
+          schema:
+            type: string 
+      responses:
+        '200':
+          description: Document deleted successfully
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+                    example: deletion successful
+        '500':
+          description: Deletion failed due to server error
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: string
+                    example: Deletion failed. Rolling back.
+  /documentmanagementservice/getRepositoryDetailsById:
+    get:
+      tags:
+        - Repository
+      summary: GET Repository Information By ID
+      parameters:
+        - name: Id
+          in: query
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Repository details retrieved successfully
+          content:
+            application/json:
+              schema:
+                type: object
+                description: Repository metadata as returned by ECM
+        '400':
+          description: Bad request
+        '500':
+          description: Internal server error 
+  /documentmanagementservice/Documents:
+    get:
+      tags:
+        - Documents Entity Deatils
+      summary: Get All Documents from Hana Database
+      responses:
+        '200':
+          description: Document binary content
+          content:
+            application/octet-stream:
+              schema:
+                type: string
+                format: binary
+            application/pdf:
+              schema:
+                type: string
+                format: binary
+            image/png:
+              schema:
+                type: string
+                format: binary
+        '500':
+          description: Unable to fetch document
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: string
+  /documentmanagementservice/Documents('{objectID}'):
+    get:
+      tags:
+        - Documents Entity Deatils
+      summary: GET document by objectID
+      description: Returns the binary content of the document.
+      parameters:
+        - name: objectID
+          in: path
+          required: true
+          schema:
+            type: string
+          description: The object ID 
+      responses:
+        '200':
+          description: Document file (binary)
+          content:
+            application/octet-stream:
+              schema:
+                type: string
+                format: binary
+        '404':
+          description: Document not found
+        '500':
+          description: Internal server error
+
+  /documentmanagementservice/getAllRepositories:
+    get:
+      tags:
+      - Repository
+      summary: get all the repositories
+      responses:
+        '200':
+          description: JSON Data
+        '404':
+          description: Repositories not found
+        '500':
+          description: Internal server error
+  
+  
+  
